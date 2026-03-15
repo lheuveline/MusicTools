@@ -1,6 +1,6 @@
 # MusicTools
 
-A set of scripts to find duplicate music files, organise them into artist directories, convert WAV files to FLAC, and auto-tag FLAC metadata.
+A batch audio file manager designed to organize music libraries for clean import into **Rekordbox**. It recursively scans a directory, deduplicates files, converts WAV to FLAC, enforces a consistent `<artist>/<artist> - <track>` folder structure, and auto-tags FLAC metadata — ensuring your collection is properly structured and tagged before importing.
 
 ## Requirements
 
@@ -29,6 +29,9 @@ python main.py <directory> [options]
 | `--backup-dir` | `./backup` | Directory where files are backed up before any operation. |
 | `--converted-dir` | `./converted` | Temp directory used for WAV-to-FLAC conversions. |
 | `--full` | `false` | Also convert and tag all non-duplicate files. |
+| `--restore-tags` | `false` | Overwrite existing FLAC tags with values guessed from filename/directory. |
+| `--genre` | *(auto)* | Set a constant genre tag instead of guessing from the directory name. |
+| `-v`, `--verbose` | `false` | Display detailed operation logs during execution. |
 
 ### Examples
 
@@ -109,11 +112,17 @@ A final validation step re-scans the base directory with the same settings and v
 ```
 MusicTools/
 ├── main.py              # CLI entrypoint
+├── gui.py               # Windows GUI (tkinter)
+├── MusicTools.spec      # PyInstaller build spec
 ├── pyproject.toml
 ├── README.md
-└── src/
-    ├── collector.py     # Orchestrates duplicate resolution & execution
-    ├── filesystem.py    # Scans directories and finds duplicates
-    ├── ffmpeg.py        # WAV → FLAC conversion via ffmpeg
-    └── tagger.py        # FLAC metadata tagging
+├── src/
+│   ├── collector.py     # Orchestrates duplicate resolution & execution
+│   ├── filesystem.py    # Scans directories and finds duplicates
+│   ├── ffmpeg.py        # WAV → FLAC conversion via ffmpeg
+│   └── tagger.py        # FLAC metadata tagging
+└── tests/
+    ├── conftest.py      # Fixtures (dummy music tree)
+    ├── test_collector.py
+    └── test_filesystem.py
 ```
